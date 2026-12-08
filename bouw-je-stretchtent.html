@@ -145,6 +145,8 @@ html,body{margin:0;height:100%;background:var(--petrol);color:var(--petrol);font
  .pak{top:50px;right:8px;max-height:calc(100% - 60px)}.pak.mini{transform:scale(.17) rotate(-1.2deg);top:50px}.pakmini-lab{font-size:10.5px;right:8px;padding:2px 8px}
  .rot{display:none!important}.over h1{font-size:44px}.over p{font-size:15px;margin-bottom:14px}.over .wm{height:26px;margin-bottom:14px}
 }
+.cmin{position:absolute;top:10px;right:10px;width:30px;height:30px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--petrol);font:700 18px/1 var(--sans);cursor:pointer;z-index:1}.cmin:hover{border-color:var(--petrol)}
+.card{position:absolute}.card.col{padding-bottom:12px;overflow:hidden}.card.col>*:not(.n):not(h2):not(.cmin):not(.tasks){display:none!important}.card.col .tasks{margin:0}.card.col .tasks li:not(.act){display:none}.card.col .tasks li.act{border-top:0;padding-bottom:0}.card.col h2{margin-bottom:4px;padding-right:30px}
 </style>
 </head>
 <body>
@@ -1096,7 +1098,8 @@ function renderCard(extra){
   if(!a&&si===0)h+=`<button class="btn sec back" id="simGo">\u25B6 Opbouw simuleren</button>`;
   {const pv=si>0||tasks.some(t=>t.done||partial(t)),nx=!!a;
    if(pv||nx)h+=`<div class="nav2">${pv?`<button class="btn sec back" id="prevStep">\u2039 Vorige stap</button>`:''}${nx?`<button class="btn sec back" id="fwdStep">Volgende stap \u203a</button>`:''}</div>`}}
-  {const cd=$('card'),key=si+'|'+(G&&G.fix?1:0)+'|'+!!auto;cd.innerHTML=h;if(renderCard.k!==key){cd.scrollTop=0;renderCard.k=key}}
+  h=`<button class="cmin" id="cMin" aria-expanded="${!cardMin}" aria-label="${cardMin?'Stappen uitklappen':'Stappen inklappen'}" title="${cardMin?'Uitklappen':'Inklappen'}">${cardMin?'+':'&minus;'}</button>`+h;
+  {const cd=$('card'),key=si+'|'+(G&&G.fix?1:0)+'|'+!!auto;cd.innerHTML=h;cd.classList.toggle('col',cardMin);$('cMin').onclick=e=>{e.stopPropagation();cardMin=!cardMin;renderCard(cur().extra?cur().extra():'')};if(renderCard.k!==key){cd.scrollTop=0;renderCard.k=key}}
   if(a&&a.btns){const bs=a.btns();$('card').querySelectorAll('[data-b]').forEach(el=>el.onclick=()=>bs[+el.dataset.b].f())}
   const pb=$('prevStep');if(pb)pb.onclick=stepBack;const fb=$('fwdStep');if(fb)fb.onclick=stepFwd;
   const n=$('nextStep');if(n)n.onclick=()=>{if(si<4)enter(si+1);else finish()};
@@ -1139,7 +1142,7 @@ function bindSliders(){const sL=$('sL'),sW=$('sW');if(!sL)return;
   sL.oninput=upd;sW.oninput=upd}
 function dimLabels(){setLabels([])}/* maten staan groot op het gras */
 
-let unlocked=0;/* fases worden pas vrijgespeeld als de vorige fase af is */
+let unlocked=0,cardMin=false;/* fases worden pas vrijgespeeld als de vorige fase af is */
 function enter(i){unlocked=Math.max(unlocked,i);enter0(i);if(i===1&&si===1&&G){const st=packState();tasks.unshift({id:'pak',label:()=>{const q=packState();return'Controleer met de pakbon of alle materialen compleet zijn ('+q.c+'/'+q.n+')'},done:st.c===st.n,
     btns:()=>[{t:'Alles afvinken',f:()=>{packState().r.forEach(x=>G.pack[x.id]=true);packChanged()}},{t:pakOpen?'Pakbon verkleinen':'Pakbon bekijken',sec:1,f:()=>{pakOpen=!pakOpen;renderPack();refresh()}}]});refresh()}}
 function enter0(i){const g=G;
