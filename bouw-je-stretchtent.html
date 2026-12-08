@@ -15,7 +15,7 @@
  --sans:"Myriad Pro","Source Sans 3","Helvetica Neue",Arial,sans-serif;--disp:Anton,Impact,"Arial Narrow",sans-serif;--r:14px}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:var(--petrol);color:var(--petrol);font:16px/1.45 var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
-.game{position:relative;width:100%;height:100vh;height:100dvh;min-height:480px;touch-action:none;overflow:hidden}
+.game{position:relative;width:100%;height:100vh;height:100dvh;min-height:300px;touch-action:none;overflow:hidden}
 .game canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .box{background:#fff;border:1px solid var(--line);border-radius:var(--r)}
 /* kop: beeldmerk + voortgangschips */
@@ -133,6 +133,18 @@ html,body{margin:0;height:100%;background:var(--petrol);color:var(--petrol);font
 .rot{display:none;position:absolute;left:12px;right:12px;top:66px;z-index:9;align-items:center;gap:12px;padding:10px 40px 10px 12px;background:var(--petrol);color:#fff;border-radius:12px;font:14px/1.3 var(--sans)}.rot b{display:block;font-weight:700}.rot svg{flex:none}
 .rot button{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:#ffffff1f;color:#fff;font:700 18px/1 var(--sans);cursor:pointer}
 @media (max-width:700px) and (orientation:portrait){.rot{display:flex}.rot.off{display:none}}
+/* telefoon liggend: alles compacter zodat de tent in beeld blijft */
+@media (max-height:500px) and (min-width:560px){
+ .top{top:6px;left:8px;right:8px;gap:6px}.brand{width:36px;height:36px;border-radius:9px}.brand img{width:22px;height:22px}
+ .prog{padding:3px}.prog div,.prog button{min-height:28px;padding:3px 10px 3px 4px;font-size:12px;gap:5px}.prog b{width:20px;height:20px;font-size:11px}
+ .card{left:8px;bottom:8px;top:auto;width:300px;max-height:calc(100% - 58px);padding:10px 12px}.card .n{font-size:10px}.card h2{font-size:20px;margin:2px 0 4px}.card p{font-size:12.5px;margin-bottom:6px}
+ .tasks li{font-size:12.5px;padding:5px 0;gap:7px}.tasks li i{width:16px;height:16px}.btn{min-height:34px;padding:6px 12px;font-size:13.5px}.btn.back{min-height:32px;font-size:13px}
+ .ptype button{min-height:44px;padding:6px 8px;font-size:11.5px}.ptype button b{font-size:13px}.pres button{min-height:26px;padding:2px 8px;font-size:12px}.sl{margin:2px 0 6px}.area{padding:6px 10px}.area b{font-size:18px}
+ .hint{display:none}.tools{right:8px;bottom:8px;padding:3px}.tools .btn{min-height:30px;min-width:32px;padding:3px 9px;font-size:13px}
+ .toast{top:50px;font-size:13px}.pakbtn{top:50px}
+ .pak{top:50px;right:8px;max-height:calc(100% - 60px)}.pak.mini{transform:scale(.17) rotate(-1.2deg);top:50px}.pakmini-lab{font-size:10.5px;right:8px;padding:2px 8px}
+ .rot{display:none!important}.over h1{font-size:44px}.over p{font-size:15px;margin-bottom:14px}.over .wm{height:26px;margin-bottom:14px}
+}
 </style>
 </head>
 <body>
@@ -156,7 +168,7 @@ html,body{margin:0;height:100%;background:var(--petrol);color:var(--petrol);font
     <div class="inner">
       <img class="wm" id="startWm" alt="Eurostretch">
       <h1>Bouw je<span>stretchtent</span></h1>
-      <p>Zet in vijf stappen zelf een stretchtent op. Kies de maat, paalconstructie, leg alles klaar, zet de palen en span het doek strak.</p>
+      <p>Kies de maat, paalconstructie, leg alles klaar, zet de palen en span het doek strak. Volg de stappen voor de juiste montage van jouw stretchtent!</p>
       <button class="btn" id="go">Start opbouw</button>
     </div>
   </div>
@@ -363,7 +375,7 @@ function renderPack(){const b=$('pakBtn'),P=$('pak');b.classList.add('hide');if(
    <div class="sig"><div>Datum: ${st.c===st.n?'<span class="hand">'+dt+'</span>':''}</div><div>Naam ontvanger: ${st.c===st.n?'<span class="hand">Montageteam</span>':''}</div><div>Handtekening ontvanger: ${st.c===st.n?'<span class="hand">✓ compleet</span>':''}</div></div>
    <div class="pg">1/1</div><div class="tiny">Op al onze offertes, op alle opdrachten aan ons en op alle met ons gesloten overeenkomsten zijn toepasselijk de Metaalunie voorwaarden.<br>KvK 53524187 · BTW nr. NL850913172B01</div>
    <div class="act"><span>${st.c} van ${st.n} gecontroleerd. Klik op een vakje om af te vinken.</span><button class="btn sec" id="pakAll">${st.c===st.n?'Alles uitvinken':'Alles afvinken'}</button></div>${pakOpen?'<button class="shrink" id="pakX" aria-label="Pakbon verkleinen">&minus;</button>':''}`;
-  {const lab=$('pakLab');lab.classList.toggle('hide',pakOpen);if(!pakOpen){lab.textContent='Pakbon '+st.c+'/'+st.n+' · klik om te vergroten';lab.style.top=(P.offsetTop+P.offsetHeight*(innerWidth<=700?.18:.3)+6)+'px'}}
+  {const lab=$('pakLab');lab.classList.toggle('hide',pakOpen);if(!pakOpen){lab.textContent='Pakbon '+st.c+'/'+st.n+' · klik om te vergroten';lab.style.top=(P.offsetTop+P.offsetHeight*(innerHeight<=500&&innerWidth>=560?.17:innerWidth<=700?.18:.3)+6)+'px'}}
   if(pakOpen){$('pakX').onclick=e=>{e.stopPropagation();pakOpen=false;refresh()}}
   P.querySelectorAll('[data-pk]').forEach(c=>c.onclick=()=>{G.pack[c.dataset.pk]=!G.pack[c.dataset.pk];packChanged()});
   $('pakAll').onclick=()=>{const all=st.c!==st.n;st.r.forEach(x=>G.pack[x.id]=all);packChanged()}}
@@ -911,13 +923,14 @@ const ptr=new Map();let pinch=null,tap=null;
 cvs.addEventListener('pointerdown',e=>{cw=null;cvs.setPointerCapture(e.pointerId);ptr.set(e.pointerId,{x:e.clientX,y:e.clientY,b:e.button,sh:e.shiftKey});pinch=null;tap={x:e.clientX,y:e.clientY,t:performance.now()};$('hint').style.opacity=.55});
 cvs.addEventListener('pointermove',e=>{const p=ptr.get(e.pointerId);
   if(!p){if(e.pointerType==='mouse')hoverAt(e.clientX,e.clientY);return}
+  if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>=7&&hover)showTip(null);/* verslepen: uitleg verbergen */
   if(ptr.size===1){const dx=e.clientX-p.x,dy=e.clientY-p.y;if(p.b===2||p.sh)pan(dx,dy);else{view.az-=dx*.008;view.el=Math.min(1.45,Math.max(.08,view.el+dy*.006))}p.x=e.clientX;p.y=e.clientY;return}
   p.x=e.clientX;p.y=e.clientY;const[a,b]=[...ptr.values()],r=game.getBoundingClientRect(),mx=(a.x+b.x)/2-r.left,my=(a.y+b.y)/2-r.top,d=Math.hypot(a.x-b.x,a.y-b.y);
   if(pinch){pan(mx-pinch.mx,my-pinch.my);if(d>10)zoomAt(pinch.d/d,mx,my)}pinch={mx,my,d}});
 const up=e=>{const was=ptr.get(e.pointerId);ptr.delete(e.pointerId);pinch=null;
   if(was&&tap&&ptr.size===0&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)<7&&performance.now()-tap.t<600&&was.b!==2)clickAt(e.clientX,e.clientY);tap=null};
 cvs.addEventListener('pointerup',up);cvs.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);pinch=null;tap=null});
-cvs.addEventListener('pointerleave',()=>{if(!ptr.size)showTip(null)});
+cvs.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!ptr.size)showTip(null)});/* touch: uitleg blijft staan na tikken */
 
 /* ---------- picking: targets and part info ---------- */
 const rc=new T.Raycaster(),nv=new T.Vector2();
@@ -1102,7 +1115,8 @@ function autoTick(now){if(!auto||!G||auto.paused)return;if(simBusy()){auto.idle=
   if(targets.length){targets.slice().forEach(t=>t.act());return}
   if(a.btns){const bs=a.btns();const b=bs.find(x=>!x.sec)||bs[0];if(b)b.f()}}
 function refresh(){const a=activeTask();if(a&&a.targets)setTargets(a.targets());else setTargets([]);renderCard(cur().extra?cur().extra():'');renderPack()}
-function done(t,msg){t.done=true;if(msg)toast(msg,'ok');refresh()}
+function done(t,msg){t.done=true;if(msg)toast(msg,'ok');refresh();
+  /* alle handelingen van deze fase gedaan: automatisch door naar de volgende fase */if(!auto&&si<4&&tasks.every(q=>q.done)){const s0=si,T0=tasks;setTimeout(()=>{if(!auto&&si===s0&&tasks===T0&&tasks.every(q=>q.done)){enter(s0+1);fitView();toast('Fase afgerond. Door naar: '+((G.fix&&STEPS[s0+1].kf)||STEPS[s0+1].k),'ok')}},1600)}}
 
 /* step 1: size */
 let poleType='standaard';
@@ -1529,7 +1543,7 @@ function ropePole(){const g=G,ss=g.poles.filter(p=>!p.corner);if(!ss.length)retu
 function layPole(p){const g=G;if(p)p.laid=true;
   if(g.poles.every(q=>q.laid)){g.prepared=true;g.kar=true;done(tk('klaar'),'Alle palen liggen bij hun lus en zitten met de karabijnhaak aan het doek: hoekpalen '+(Math.min(W,L)<=5?'2,5':'2')+' m, zijpalen 3 m.')}else refresh()}
 function placeStake(k){k.placed=true;k.drop=1;checkStakes()}
-function checkStakes(){const g=G,n=g.poles.reduce((n,p)=>n+p.stakes.filter(k=>k.placed).length,0);if(n>=g.nStk)done(tasks[1],'Alle '+g.nStk+' haringen staan op hun plek.');else refresh()}
+function checkStakes(){const g=G,n=g.poles.reduce((n,p)=>n+p.stakes.filter(k=>k.placed).length,0);if(n>=g.nStk)done(tk('har'),'Alle '+g.nStk+' haringen staan op hun plek.');else refresh()}
 function raise(p,list,ti){if(p){p.rT=1;p.tenT=Math.max(p.tenT,.15)}
   if(list.every(q=>q.rT))done(tk(ti===0?'hoeken':'zij'),ti===0?'Hoekpalen staan rechtop, met net genoeg spanning op de spanbanden om zelf te blijven staan. Nu de zijpalen.':'Hoek- en zijpalen staan rechtop met minimale spanning. De touwsets liggen nog los en het doek zweeft al van de grond. Nu de middenpalen.');else refresh()}
 function tension(p,cs){const others=cs.filter(q=>q!==p),mn=Math.min(...others.map(q=>q.tenT));
